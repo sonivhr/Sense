@@ -2,7 +2,7 @@ package com.sense.feature.search.impl.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sense.feature.search.impl.SearchRepository
+import com.sense.feature.search.impl.repository.SearchRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.concurrent.CancellationException
 import javax.inject.Inject

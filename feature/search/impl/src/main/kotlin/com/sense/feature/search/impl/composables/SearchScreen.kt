@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.sense.feature.search.impl.Feature
+import com.sense.feature.search.impl.repository.Feature
 import com.sense.feature.search.impl.R
 import com.sense.feature.search.impl.presentation.SearchViewModel
 

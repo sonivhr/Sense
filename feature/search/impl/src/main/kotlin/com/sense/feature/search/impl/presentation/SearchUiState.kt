@@ -1,6 +1,6 @@
 package com.sense.feature.search.impl.presentation
 
-import com.sense.feature.search.impl.Feature
+import com.sense.feature.search.impl.repository.Feature
 
 data class SearchUiState(
     val query: String = "",

@@ -3,8 +3,8 @@ package com.sense.feature.search.impl.di
 import com.sense.core.navigation.EntryProviderInstaller
 import com.sense.core.navigation.Navigator
 import com.sense.feature.search.api.SearchKey
-import com.sense.feature.search.impl.FakeSearchRepository
-import com.sense.feature.search.impl.SearchRepository
+import com.sense.feature.search.impl.repository.FakeSearchRepository
+import com.sense.feature.search.impl.repository.SearchRepository
 import com.sense.feature.search.impl.composables.SearchScreen
 import dagger.Binds
 import dagger.Module
