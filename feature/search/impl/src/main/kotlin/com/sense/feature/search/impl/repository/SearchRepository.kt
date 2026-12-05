@@ -1,19 +1,41 @@
 package com.sense.feature.search.impl.repository
 
+import javax.inject.Singleton
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 interface SearchRepository {
     suspend fun search(query: String): List<Feature>
 }
 
-class FakeSearchRepository @Inject constructor() : SearchRepository {
+@Singleton
+class FakeSearchRepository @Inject constructor(
+    private val embeddingModel: FeatureEmbeddingModel,
+) : SearchRepository {
 
-    override suspend fun search(query: String): List<Feature> {
-        if (query.isBlank()) return emptyList()
-        return features
-            .filter { feature ->
-                feature.title.contains(query.trim(), ignoreCase = true)
-            }
+    override suspend fun search(
+        query: String,
+    ): List<Feature> = withContext(Dispatchers.Default) {
+        val queryEmbedding = embeddingModel.encode(query)
+        rankFeaturesBySimilarity(
+            featureEmbeddings = featureEmbeddings,
+            query = query,
+            queryEmbedding = queryEmbedding,
+        )
+    }
+
+    private val featureEmbeddings: List<FeatureEmbeddings> by lazy {
+        features.map { feature ->
+            FeatureEmbeddings(
+                feature = feature,
+                titleEmbedding = embeddingModel.encode(feature.title),
+                descriptionEmbedding = embeddingModel.encode(feature.description),
+                intentEmbeddings = feature.intents.map { intent ->
+                    intent to embeddingModel.encode(intent)
+                },
+            )
+        }
     }
 
     private val features = listOf(

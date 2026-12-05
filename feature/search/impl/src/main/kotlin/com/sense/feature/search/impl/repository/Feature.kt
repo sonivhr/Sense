@@ -5,12 +5,4 @@ data class Feature(
     val title: String,
     val description: String,
     val intents: List<String>,
-) {
-    fun toSearchDocument(): String = buildString {
-        appendLine("Category: $category")
-        appendLine("Feature: $title")
-        appendLine("Description: $description")
-        appendLine("User intents: ")
-        append(intents.joinToString(separator = ". "))
-    }
-}
+)

@@ -32,5 +32,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.hilt.android)
+    implementation(libs.mediapipe.tasks.text)
     ksp(libs.hilt.compiler)
+
+    testImplementation(libs.junit)
 }
