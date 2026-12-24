@@ -5,9 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.sense.feature.search.impl.repository.Feature
 import com.sense.feature.search.impl.repository.SearchRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.concurrent.CancellationException
-import javax.inject.Inject
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,13 +16,15 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.concurrent.CancellationException
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class SearchViewModel @Inject constructor(
-    private val repository: SearchRepository
+    private val repository: SearchRepository,
 ) : ViewModel() {
-
     private val _uiState = MutableStateFlow(SearchUiState())
     val uiState: StateFlow<SearchUiState> = _uiState.asStateFlow()
 
@@ -53,13 +52,12 @@ class SearchViewModel @Inject constructor(
                             }
                         }
                     }
-                }
-                .collect { (results, errorMessage) ->
+                }.collect { (results, errorMessage) ->
                     _uiState.update {
                         it.copy(
                             results = results,
                             isLoading = false,
-                            errorMessage = errorMessage ?: ""
+                            errorMessage = errorMessage ?: "",
                         )
                     }
                 }

@@ -3,11 +3,11 @@ package com.sense.feature.search.impl.di
 import com.sense.core.navigation.EntryProviderInstaller
 import com.sense.core.navigation.Navigator
 import com.sense.feature.search.api.SearchKey
+import com.sense.feature.search.impl.composables.SearchScreen
 import com.sense.feature.search.impl.repository.FakeSearchRepository
 import com.sense.feature.search.impl.repository.FeatureEmbeddingModel
 import com.sense.feature.search.impl.repository.MediaPipeFeatureEmbeddingModel
 import com.sense.feature.search.impl.repository.SearchRepository
-import com.sense.feature.search.impl.composables.SearchScreen
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -19,14 +19,14 @@ import dagger.multibindings.IntoSet
 @Module
 @InstallIn(ActivityRetainedComponent::class)
 object SearchModule {
-
     @Provides
     @IntoSet
-    fun provideSearchEntryProviderInstaller(navigator: Navigator): EntryProviderInstaller = {
-        entry<SearchKey> {
-            SearchScreen(onBackClick = { navigator.goBack() })
+    fun provideSearchEntryProviderInstaller(navigator: Navigator): EntryProviderInstaller =
+        {
+            entry<SearchKey> {
+                SearchScreen(onBackClick = { navigator.goBack() })
+            }
         }
-    }
 }
 
 @Module
@@ -36,7 +36,5 @@ abstract class SearchRepositoryModule {
     abstract fun bindSearchRepository(repository: FakeSearchRepository): SearchRepository
 
     @Binds
-    abstract fun bindFeatureEmbeddingModel(
-        model: MediaPipeFeatureEmbeddingModel,
-    ): FeatureEmbeddingModel
+    abstract fun bindFeatureEmbeddingModel(model: MediaPipeFeatureEmbeddingModel): FeatureEmbeddingModel
 }

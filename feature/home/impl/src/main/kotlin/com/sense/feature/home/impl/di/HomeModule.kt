@@ -14,12 +14,16 @@ import dagger.multibindings.IntoSet
 @Module
 @InstallIn(ActivityRetainedComponent::class)
 object HomeModule {
-
     @Provides
     @IntoSet
-    fun provideHomeEntryProviderInstaller(navigator: Navigator): EntryProviderInstaller = {
-        entry<HomeKey> {
-            HomeScreen(onSearchClick = { navigator.navigate(SearchKey) })
+    fun provideHomeEntryProviderInstaller(navigator: Navigator): EntryProviderInstaller =
+        {
+            entry<HomeKey> {
+                HomeScreen(
+                    onSearchClick = {
+                        navigator.navigate(SearchKey)
+                    },
+                )
+            }
         }
-    }
 }
