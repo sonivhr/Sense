@@ -16,7 +16,6 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-
     @Inject
     lateinit var navigator: Navigator
 
@@ -40,7 +39,7 @@ class MainActivity : ComponentActivity() {
                         entryProviderInstallers.forEach { installer ->
                             this.installer()
                         }
-                    }
+                    },
                 )
             }
         }

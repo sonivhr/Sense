@@ -23,5 +23,8 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      - name: Run ktlint
+        run: ./gradlew ktlintCheck
+
       - name: Compile code
         run: ./gradlew assembleDebug
