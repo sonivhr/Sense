@@ -22,7 +22,6 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":feature:home:api"))
     implementation(project(":feature:search:api"))
-    
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)

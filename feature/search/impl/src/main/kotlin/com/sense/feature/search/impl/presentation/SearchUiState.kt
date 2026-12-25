@@ -6,5 +6,5 @@ data class SearchUiState(
     val query: String = "",
     val results: List<Feature> = emptyList(),
     val isLoading: Boolean = false,
-    val errorMessage: String = ""
+    val errorMessage: String = "",
 )

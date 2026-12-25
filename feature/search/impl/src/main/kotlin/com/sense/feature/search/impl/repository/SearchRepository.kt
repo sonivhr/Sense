@@ -1,9 +1,9 @@
 package com.sense.feature.search.impl.repository
 
-import javax.inject.Singleton
-import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
+import javax.inject.Singleton
 
 interface SearchRepository {
     suspend fun search(query: String): List<Feature>
@@ -13,17 +13,15 @@ interface SearchRepository {
 class FakeSearchRepository @Inject constructor(
     private val embeddingModel: FeatureEmbeddingModel,
 ) : SearchRepository {
-
-    override suspend fun search(
-        query: String,
-    ): List<Feature> = withContext(Dispatchers.Default) {
-        val queryEmbedding = embeddingModel.encode(query)
-        rankFeaturesBySimilarity(
-            featureEmbeddings = featureEmbeddings,
-            query = query,
-            queryEmbedding = queryEmbedding,
-        )
-    }
+    override suspend fun search(query: String): List<Feature> =
+        withContext(Dispatchers.Default) {
+            val queryEmbedding = embeddingModel.encode(query)
+            rankFeaturesBySimilarity(
+                featureEmbeddings = featureEmbeddings,
+                query = query,
+                queryEmbedding = queryEmbedding,
+            )
+        }
 
     private val featureEmbeddings: List<FeatureEmbeddings> by lazy {
         features.map { feature ->
@@ -53,8 +51,8 @@ class FakeSearchRepository @Inject constructor(
                 "current balance",
                 "bank balance",
                 "cash available",
-                "see account amount"
-            )
+                "see account amount",
+            ),
         ),
         Feature(
             category = "Core Banking Features",
@@ -70,8 +68,8 @@ class FakeSearchRepository @Inject constructor(
                 "transaction details",
                 "money spent",
                 "completed transactions",
-                "account activity"
-            )
+                "account activity",
+            ),
         ),
         Feature(
             category = "Core Banking Features",
@@ -87,8 +85,8 @@ class FakeSearchRepository @Inject constructor(
                 "make payment",
                 "wire transfer",
                 "move money",
-                "transfer to another account"
-            )
+                "transfer to another account",
+            ),
         ),
         Feature(
             category = "Core Banking Features",
@@ -104,8 +102,8 @@ class FakeSearchRepository @Inject constructor(
                 "add transfer recipient",
                 "set up payee",
                 "new transfer contact",
-                "beneficiary management"
-            )
+                "beneficiary management",
+            ),
         ),
         Feature(
             category = "Core Banking Features",
@@ -121,8 +119,8 @@ class FakeSearchRepository @Inject constructor(
                 "future payment schedule",
                 "scheduled transfer",
                 "regular payments",
-                "payment automation"
-            )
+                "payment automation",
+            ),
         ),
         Feature(
             category = "Core Banking Features",
@@ -138,8 +136,8 @@ class FakeSearchRepository @Inject constructor(
                 "future payments",
                 "due payments",
                 "upcoming direct debits",
-                "things I need to pay"
-            )
+                "things I need to pay",
+            ),
         ),
         Feature(
             category = "Core Banking Features",
@@ -155,8 +153,8 @@ class FakeSearchRepository @Inject constructor(
                 "bill payment",
                 "pay gas bill",
                 "make bill payment",
-                "utilities payment"
-            )
+                "utilities payment",
+            ),
         ),
         Feature(
             category = "Core Banking Features",
@@ -172,8 +170,8 @@ class FakeSearchRepository @Inject constructor(
                 "manage card",
                 "set spending limits",
                 "disable card",
-                "card settings"
-            )
+                "card settings",
+            ),
         ),
         Feature(
             category = "Security & Profile",
@@ -189,8 +187,8 @@ class FakeSearchRepository @Inject constructor(
                 "unlock account",
                 "verify identity",
                 "biometric login",
-                "passcode settings"
-            )
+                "passcode settings",
+            ),
         ),
         Feature(
             category = "Security & Profile",
@@ -206,8 +204,8 @@ class FakeSearchRepository @Inject constructor(
                 "alert preferences",
                 "account alerts",
                 "money alerts",
-                "notification settings"
-            )
+                "notification settings",
+            ),
         ),
         Feature(
             category = "Security & Profile",
@@ -223,8 +221,8 @@ class FakeSearchRepository @Inject constructor(
                 "proof of address",
                 "update personal documents",
                 "know your customer",
-                "customer verification"
-            )
+                "customer verification",
+            ),
         ),
         Feature(
             category = "Security & Profile",
@@ -240,8 +238,8 @@ class FakeSearchRepository @Inject constructor(
                 "account settings",
                 "preferences",
                 "manage profile",
-                "user settings"
-            )
+                "user settings",
+            ),
         ),
         Feature(
             category = "Cards & Payments",
@@ -257,8 +255,8 @@ class FakeSearchRepository @Inject constructor(
                 "view statement",
                 "credit usage",
                 "card account",
-                "credit information"
-            )
+                "credit information",
+            ),
         ),
         Feature(
             category = "Cards & Payments",
@@ -274,8 +272,8 @@ class FakeSearchRepository @Inject constructor(
                 "make card payment",
                 "card due payment",
                 "repay credit card",
-                "credit payment"
-            )
+                "credit payment",
+            ),
         ),
         Feature(
             category = "Cards & Payments",
@@ -291,8 +289,8 @@ class FakeSearchRepository @Inject constructor(
                 "bonus rewards",
                 "cashback offers",
                 "redeem points",
-                "bank rewards"
-            )
+                "bank rewards",
+            ),
         ),
         Feature(
             category = "Savings & Investments",
@@ -308,8 +306,8 @@ class FakeSearchRepository @Inject constructor(
                 "fixed savings",
                 "term deposit",
                 "fd account",
-                "create deposit"
-            )
+                "create deposit",
+            ),
         ),
         Feature(
             category = "Savings & Investments",
@@ -325,8 +323,8 @@ class FakeSearchRepository @Inject constructor(
                 "monthly deposit",
                 "start rd",
                 "deposit every month",
-                "regular savings"
-            )
+                "regular savings",
+            ),
         ),
         Feature(
             category = "Savings & Investments",
@@ -342,8 +340,8 @@ class FakeSearchRepository @Inject constructor(
                 "wealth growth",
                 "investment funds",
                 "equity funds",
-                "fund holdings"
-            )
+                "fund holdings",
+            ),
         ),
         Feature(
             category = "Savings & Investments",
@@ -359,8 +357,8 @@ class FakeSearchRepository @Inject constructor(
                 "future savings",
                 "money goals",
                 "saving targets",
-                "goal account"
-            )
+                "goal account",
+            ),
         ),
         Feature(
             category = "Statements & Documents",
@@ -376,8 +374,8 @@ class FakeSearchRepository @Inject constructor(
                 "statement download",
                 "account report",
                 "banking records",
-                "statement history"
-            )
+                "statement history",
+            ),
         ),
         Feature(
             category = "Statements & Documents",
@@ -393,8 +391,8 @@ class FakeSearchRepository @Inject constructor(
                 "financial certificate",
                 "tax reporting",
                 "form 16",
-                "tax information"
-            )
+                "tax information",
+            ),
         ),
         Feature(
             category = "Support & Utility",
@@ -410,8 +408,8 @@ class FakeSearchRepository @Inject constructor(
                 "closest atm",
                 "bank branch",
                 "where can i withdraw cash",
-                "atm search"
-            )
+                "atm search",
+            ),
         ),
         Feature(
             category = "Support & Utility",
@@ -427,8 +425,8 @@ class FakeSearchRepository @Inject constructor(
                 "need assistance",
                 "support team",
                 "bank help",
-                "resolve issue"
-            )
+                "resolve issue",
+            ),
         ),
         Feature(
             category = "Support & Utility",
@@ -444,8 +442,8 @@ class FakeSearchRepository @Inject constructor(
                 "request support action",
                 "account maintenance",
                 "submit request",
-                "banking request"
-            )
+                "banking request",
+            ),
         ),
     )
 }

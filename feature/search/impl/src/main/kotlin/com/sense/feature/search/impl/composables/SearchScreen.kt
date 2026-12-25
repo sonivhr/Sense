@@ -42,7 +42,7 @@ import com.sense.feature.search.impl.repository.Feature
 @Composable
 fun SearchScreen(
     onBackClick: () -> Unit,
-    viewModel: SearchViewModel = hiltViewModel()
+    viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     Scaffold(
@@ -52,25 +52,25 @@ fun SearchScreen(
                     SearchTextField(
                         searchQuery = uiState.query,
                         onValueChange = viewModel::onQueryChange,
-                        onClearQuery = { viewModel.onQueryChange("") }
+                        onClearQuery = { viewModel.onQueryChange("") },
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = "Back",
                         )
                     }
-                }
+                },
             )
-        }
+        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             when {
                 uiState.isLoading -> CircularProgressIndicator(
@@ -86,11 +86,11 @@ fun SearchScreen(
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         items(
                             items = uiState.results,
-                            key = { it.title }
+                            key = { it.title },
                         ) { feature ->
                             SearchResultRow(feature)
                         }
@@ -138,16 +138,14 @@ private fun SearchTextField(
 }
 
 @Composable
-private fun SearchResultRow(
-    feature: Feature,
-) {
+private fun SearchResultRow(feature: Feature) {
     Card(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
             Text(
                 text = feature.category.uppercase(),
@@ -173,15 +171,13 @@ private fun SearchResultRow(
 }
 
 @Composable
-private fun SearchResultError(
-    result: String,
-) {
+private fun SearchResultError(result: String) {
     Text(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
         text = result,
         textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.bodyLarge
+        style = MaterialTheme.typography.bodyLarge,
     )
 }

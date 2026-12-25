@@ -9,7 +9,9 @@ import dagger.hilt.android.scopes.ActivityRetainedScoped
 typealias EntryProviderInstaller = EntryProviderScope<NavKey>.() -> Unit
 
 @ActivityRetainedScoped
-class Navigator(startKey: NavKey) {
+class Navigator(
+    startKey: NavKey,
+) {
     val backStack: SnapshotStateList<NavKey> = mutableStateListOf(startKey)
 
     fun navigate(key: NavKey) {

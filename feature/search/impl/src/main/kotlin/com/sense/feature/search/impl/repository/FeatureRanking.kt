@@ -39,8 +39,8 @@ internal fun rankFeaturesBySimilarity(
     query: String,
     queryEmbedding: FloatArray,
     minScoreThreshold: Float = DEFAULT_MIN_SCORE_THRESHOLD,
-): List<Feature> {
-    return featureEmbeddings
+): List<Feature> =
+    featureEmbeddings
         .mapNotNull { target ->
             val score = calculateMatchScore(
                 query = query,
@@ -52,10 +52,8 @@ internal fun rankFeaturesBySimilarity(
             } else {
                 null
             }
-        }
-        .sortedByDescending { it.second }
+        }.sortedByDescending { it.second }
         .map { it.first }
-}
 
 internal fun calculateMatchScore(
     query: String,
@@ -71,12 +69,21 @@ internal fun calculateMatchScore(
         ?: -1f
 
     val semantic = maxOf(maxIntentSim, titleSim, descSim * 0.9f)
-    val lexicalBonus = if (lexical >= 0.8f) 0.2f else if (lexical > 0f) 0.1f else 0.0f
+    val lexicalBonus = if (lexical >= 0.8f) {
+        0.2f
+    } else if (lexical > 0f) {
+        0.1f
+    } else {
+        0.0f
+    }
 
     return maxOf(lexical, semantic) + lexicalBonus
 }
 
-internal fun calculateLexicalScore(query: String, feature: Feature): Float {
+internal fun calculateLexicalScore(
+    query: String,
+    feature: Feature,
+): Float {
     val titleLower = feature.title.lowercase()
     val categoryLower = feature.category.lowercase()
     val descriptionLower = feature.description.lowercase()
@@ -116,7 +123,10 @@ internal fun calculateLexicalScore(query: String, feature: Feature): Float {
     return 0f
 }
 
-internal fun cosineSimilarity(left: FloatArray, right: FloatArray): Float {
+internal fun cosineSimilarity(
+    left: FloatArray,
+    right: FloatArray,
+): Float {
     require(left.isNotEmpty() && left.size == right.size) {
         "Embeddings must be non-empty and have the same dimensions"
     }
@@ -141,4 +151,3 @@ internal fun cosineSimilarity(left: FloatArray, right: FloatArray): Float {
 }
 
 internal const val DEFAULT_MIN_SCORE_THRESHOLD = 0.35f
-
