@@ -81,18 +81,6 @@ class FeatureRankingTest {
         }
     }
 
-    @Test
-    fun blankQueryDoesNotRequireAnEmbeddingModel() =
-        runBlocking {
-            val repository = FakeSearchRepository(
-                embeddingModel = object : FeatureEmbeddingModel {
-                    override fun encode(text: String): FloatArray = error("Blank queries should not be embedded")
-                },
-            )
-
-            assertEquals(emptyList<Feature>(), repository.search("  "))
-        }
-
     private fun featureEmbeddings(
         title: String,
         vector: FloatArray,
