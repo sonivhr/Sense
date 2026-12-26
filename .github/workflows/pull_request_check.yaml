@@ -31,3 +31,10 @@ jobs:
 
       - name: Run unit test
         run: ./gradlew testDebugUnitTest
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 1
