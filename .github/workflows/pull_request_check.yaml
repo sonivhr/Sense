@@ -28,3 +28,6 @@ jobs:
 
       - name: Compile code
         run: ./gradlew assembleDebug
+
+      - name: Run unit test
+        run: ./gradlew testDebugUnitTest
