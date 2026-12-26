@@ -84,34 +84,35 @@ internal fun calculateLexicalScore(
     query: String,
     feature: Feature,
 ): Float {
+    val queryLower = query.lowercase()
     val titleLower = feature.title.lowercase()
     val categoryLower = feature.category.lowercase()
     val descriptionLower = feature.description.lowercase()
 
     // Exact title match
-    if (titleLower == query) return 1.0f
+    if (titleLower == queryLower) return 1.0f
 
     // Exact intent match
     val intentsLower = feature.intents.map { it.lowercase() }
-    if (intentsLower.any { it == query }) return 0.95f
+    if (intentsLower.any { it == queryLower }) return 0.95f
 
     // Title starts with query
-    if (titleLower.startsWith(query)) return 0.90f
+    if (titleLower.startsWith(queryLower)) return 0.90f
 
     // Intent starts with query
-    if (intentsLower.any { it.startsWith(query) }) return 0.85f
+    if (intentsLower.any { it.startsWith(queryLower) }) return 0.85f
 
     // Title contains query
-    if (titleLower.contains(query)) return 0.80f
+    if (titleLower.contains(queryLower)) return 0.80f
 
     // Intent contains query
-    if (intentsLower.any { it.contains(query) }) return 0.75f
+    if (intentsLower.any { it.contains(queryLower) }) return 0.75f
 
     // Category or description contains query
-    if (categoryLower.contains(query) || descriptionLower.contains(query)) return 0.60f
+    if (categoryLower.contains(queryLower) || descriptionLower.contains(queryLower)) return 0.60f
 
     // Word token match
-    val queryTokens = query.split(Regex("\\s+")).filter { it.isNotBlank() }
+    val queryTokens = queryLower.split(Regex("\\s+")).filter { it.isNotBlank() }
     if (queryTokens.isNotEmpty()) {
         val titleTokens = titleLower.split(Regex("\\s+")).toSet()
         val matchCount = queryTokens.count { token -> titleTokens.contains(token) }

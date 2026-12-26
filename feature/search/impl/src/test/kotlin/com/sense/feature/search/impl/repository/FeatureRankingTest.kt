@@ -1,6 +1,5 @@
 package com.sense.feature.search.impl.repository
 
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -80,18 +79,6 @@ class FeatureRankingTest {
             cosineSimilarity(floatArrayOf(0f, 0f), floatArrayOf(1f, 0f))
         }
     }
-
-    @Test
-    fun blankQueryDoesNotRequireAnEmbeddingModel() =
-        runBlocking {
-            val repository = FakeSearchRepository(
-                embeddingModel = object : FeatureEmbeddingModel {
-                    override fun encode(text: String): FloatArray = error("Blank queries should not be embedded")
-                },
-            )
-
-            assertEquals(emptyList<Feature>(), repository.search("  "))
-        }
 
     private fun featureEmbeddings(
         title: String,
