@@ -31,7 +31,7 @@ class FeatureRankingTest {
 
         val ranked = rankFeaturesBySimilarity(
             featureEmbeddings = listOf(otherFeature, exactTitleMatch),
-            query = "Statements",
+            query = "Account balance",
             queryEmbedding = floatArrayOf(1f, 0f),
             minScoreThreshold = 0.35f,
         )
