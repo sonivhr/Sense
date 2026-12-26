@@ -11,4 +11,10 @@ plugins {
 
 subprojects {
     apply(plugin = rootProject.libs.plugins.ktlint.get().pluginId)
+
+    configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
+        reporters {
+            reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.HTML)
+        }
+    }
 }
