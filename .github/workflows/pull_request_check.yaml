@@ -1,42 +1,70 @@
+# Name shown in the Actions tab and on the PR checks list
 name: PR Check
 
+# Trigger: run when a PR is opened or updated
 on:
   pull_request:
+    # Only PRs that target main (the target branch, not the source)
     branches: [main]
 
 jobs:
+  # Job name. This "build" is what the branch protection rule requires
   build:
+    # Fresh Linux virtual machine from GitHub, thrown away after the run
     runs-on: ubuntu-latest
     steps:
+      # The machine starts empty, so first download the PR's code
       - name: Check out code
         uses: actions/checkout@v4
 
+      # Install the JDK that Gradle runs on (matches local Java 21)
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
+      # Adds Gradle caching and build summaries. The wrapper still picks the Gradle version
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # Give gradlew permission to run as a program on Linux
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # Style check on all modules. Runs early so it fails fast
       - name: Run ktlint
         run: ./gradlew ktlintCheck
 
+      # Compiles and packages the debug APK, the "does it build" check
       - name: Compile code
         run: ./gradlew assembleDebug
 
+      # Runs the debug unit tests in all modules
       - name: Run unit test
         run: ./gradlew testDebugUnitTest
 
+      # Keep the APK so it can be downloaded from the run page
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
+          # Label of the download. Can be anything
           name: debug-apk
+          # Real file location. Must match the build output
           path: app/build/outputs/apk/debug/*.apk
+          # Auto-delete after 1 day
+          retention-days: 1
+
+      # Keep ktlint and test reports for debugging failures
+      - name: Upload reports
+        # Run even if an earlier step failed, which is when reports matter
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          # Any module's build/reports folder. The pipe allows multiple lines
+          path: |
+            **/build/reports/
           retention-days: 1
 
       - name: Upload reports
