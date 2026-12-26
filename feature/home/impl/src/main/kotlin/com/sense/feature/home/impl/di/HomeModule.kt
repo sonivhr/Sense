@@ -1,6 +1,7 @@
 package com.sense.feature.home.impl.di
 
 import com.sense.core.navigation.EntryProviderInstaller
+import dagger.multibindings.IntoSet
 import com.sense.core.navigation.Navigator
 import com.sense.feature.home.api.HomeKey
 import com.sense.feature.home.impl.composables.HomeScreen
@@ -9,7 +10,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.components.ActivityRetainedComponent
-import dagger.multibindings.IntoSet
 
 @Module
 @InstallIn(ActivityRetainedComponent::class)
